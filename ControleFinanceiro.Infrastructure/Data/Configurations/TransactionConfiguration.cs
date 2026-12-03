@@ -13,6 +13,16 @@ namespace ControleFinanceiro.Infrastructure.Data.Configurations
             builder.Property(t => t.Amount).HasPrecision(18, 2).IsRequired();
             builder.Property(t => t.Date).IsRequired();
             builder.HasIndex(t => new { t.UserId, t.Date });
+
+            builder.HasOne(t => t.User)
+                .WithMany(u => u.Transactions)
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(t => t.Category)
+                .WithMany(c => c.Transactions)
+                .HasForeignKey(t => t.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
