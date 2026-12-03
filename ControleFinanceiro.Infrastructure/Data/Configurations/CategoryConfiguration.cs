@@ -12,6 +12,11 @@ namespace ControleFinanceiro.Infrastructure.Data.Configurations
             builder.Property(c => c.Name).IsRequired().HasMaxLength(100);
             builder.Property(c => c.Type).HasConversion<string>().HasMaxLength(20);
             builder.HasIndex(c => new { c.UserId, c.Name, c.Type }).IsUnique();
+
+            builder.HasOne(u => u.User)
+                .WithMany(u => u.Categories)
+                .HasForeignKey(u => u.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
